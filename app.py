@@ -2,6 +2,7 @@ import streamlit as stl
 import database
 
 database.create_tables()
+database.add_status_column()
 
 stl.title("StudyDock")
 stl.write("Your personal learning progress Tracker.")

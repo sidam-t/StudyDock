@@ -250,16 +250,21 @@ def get_chapters_by_subject(subject_id):
 
 def add_status_column():
     conn = get_connection()
-    conn.execute("PRAGMA foreign_keys= ON")
     cursor = conn.cursor()
 
-    cursor.execute("""
-        ALTER TABLE chapters
-        ADD COLUMN current_status TEXT NOT NULL DEFAULT 'NOT STARTED'
-    """)
+    try:
+        cursor.execute("PRAGMA table_info(chapters)")
+        columns = [column[1] for column in cursor.fetchall()]
 
-    conn.commit()
-    conn.close()
+        if "current_status" not in columns:
+            cursor.execute("""
+                ALTER TABLE chapters
+                ADD COLUMN current_status TEXT NOT NULL DEFAULT 'NOT STARTED'
+            """)
+            conn.commit()
+
+    finally:
+        conn.close()
 
 
 def update_chapter_status(chapter_id, new_status):
