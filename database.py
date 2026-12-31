@@ -6,8 +6,11 @@ DB_PATH = BASE_DIR / "data" / "studydock.db"
 
 
 def get_connection():
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
     conn = sql3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")
+
     return conn
 
 
